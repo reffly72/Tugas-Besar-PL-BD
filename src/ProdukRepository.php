@@ -15,28 +15,15 @@ class ProdukRepository
                 [
                     'id_produk' => 1,
                     'nama_kategori' => 'Kain Katun',
-                    'nama_produk' => 'Katun Jepang Tokai Senko',
-                    'bahan' => '100% Katun',
+                    'nama_produk' => 'Kain Katun Premium',
+                    'bahan' => 'Katun',
                     'lebar_cm' => 150,
-                    'gramasi' => 135,
-                    'satuan' => 'Meter',
-                    'harga_per_satuan' => 38000.00,
+                    'gramasi' => 120,
+                    'satuan' => 'meter',
+                    'harga_per_satuan' => 25000.00,
                     'min_order' => 1.00,
-                    'jumlah_varian' => 2,
-                    'total_stok' => 77.50,
-                ],
-                [
-                    'id_produk' => 2,
-                    'nama_kategori' => 'Kain Linen & Rayon',
-                    'nama_produk' => 'Linen Rami Premium',
-                    'bahan' => 'Linen Rami',
-                    'lebar_cm' => 150,
-                    'gramasi' => 180,
-                    'satuan' => 'Meter',
-                    'harga_per_satuan' => 42000.00,
-                    'min_order' => 0.50,
                     'jumlah_varian' => 1,
-                    'total_stok' => 19.50,
+                    'total_stok' => 100.00,
                 ],
             ];
 
@@ -117,7 +104,6 @@ class ProdukRepository
         return $rows;
     }
 
-
     public function cariBerdasarkanId(int $idProduk): ?array
     {
         if ($this->pakaiDataPalsu || $this->db === null) {
@@ -125,7 +111,7 @@ class ProdukRepository
         }
 
         $stmt = $this->db->prepare(
-            'SELECT p.id_produk, k.nama_kategori, p.nama_produk, p.deskripsi,
+            'SELECT p.id_produk, k.nama_kategori, p.nama_produk,
                     p.bahan, p.lebar_cm, p.gramasi, p.satuan, p.harga_per_satuan, p.min_order
              FROM produk p
              INNER JOIN kategori k ON p.id_kategori = k.id_kategori

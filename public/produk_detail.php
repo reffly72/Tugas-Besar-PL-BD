@@ -52,7 +52,6 @@ function e(string|int|float $nilai): string
     <?php else: ?>
         <h1><?= e($produk['nama_produk']) ?></h1>
         <p><strong>Kategori:</strong> <?= e($produk['nama_kategori']) ?></p>
-        <p><strong>Deskripsi:</strong> <?= e($produk['deskripsi'] ?? '-') ?></p>
         <p>
             <strong>Spesifikasi:</strong> <?= e($produk['bahan']) ?>,
             Lebar <?= e($produk['lebar_cm']) ?> cm,
